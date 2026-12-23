@@ -3,9 +3,9 @@
 [![Licencia: GPL v3](https://img.shields.io/badge/Licencia-GPLv3-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB.svg)](pyproject.toml)
 [![Dependencias: 0](https://img.shields.io/badge/Dependencias%20runtime-0%20(stdlib)-brightgreen.svg)](pyproject.toml)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Apoyar-FFDD00.svg?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/trentor2000)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Apoyar-FFDD00.svg?logo=buy-me-a-coffee&logoColor=white)](https://www.buymeacoffee.com/trentor2000)
 
-Herramientas defensivas locales, de solo lectura y sin dependencias externas en tiempo de ejecución para usuarios y equipos que operan agentes de IA en **Linux** y **Windows**.
+Herramientas defensivas locales, de solo lectura y sin dependencias externas en tiempo de ejecución para usuarios y equipos que operan agentes de IA. La CLI funciona en **Linux, Windows y macOS**; los instaladores de menú contextual son para **Linux (Nautilus)** y **Windows (Explorador)**, y el wrapper de shell está orientado a **`zsh`**.
 
 ---
 
@@ -27,7 +27,17 @@ Verificar únicamente el hash **SHA-256** de un entregable o paquete de agente d
 ## 2. Instalación rápida
 
 ### Opción A: CLI con Python 3.9+ (Linux / Windows / macOS)
+
+Instalación directa desde GitHub:
 ```bash
+pip install git+https://github.com/trentor2000/ai-agent-guard.git
+ai-agent-guard --version
+```
+
+O clonando el repositorio (necesario también para las Opciones B y C):
+```bash
+git clone https://github.com/trentor2000/ai-agent-guard.git
+cd ai-agent-guard
 pip install .
 ai-agent-guard --version
 ```
@@ -37,27 +47,29 @@ PYTHONPATH=src python3 -m ai_agent_guard.cli --help
 ```
 
 ### Opción B: Menú contextual (clic derecho) en Linux (Nautilus + `zenity`)
+Desde la carpeta del repositorio clonado ([`install_nautilus.sh`](installers/linux/install_nautilus.sh)):
 ```bash
 chmod +x installers/linux/install_nautilus.sh installers/linux/uninstall_nautilus.sh
 ./installers/linux/install_nautilus.sh
 ```
-Para desinstalar limpiamente:
+Para desinstalar limpiamente ([`uninstall_nautilus.sh`](installers/linux/uninstall_nautilus.sh)):
 ```bash
 ./installers/linux/uninstall_nautilus.sh
 ```
 
 ### Opción C: Menú contextual (clic derecho) en Windows (sin permisos de administrador)
+Desde la carpeta del repositorio clonado ([`install_explorer.ps1`](installers/windows/install_explorer.ps1)):
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\installers\windows\install_explorer.ps1
 ```
-Instala en `%LOCALAPPDATA%\ai-agent-guard` y registra las entradas en `HKCU`. Para desinstalar:
+Instala en `%LOCALAPPDATA%\ai-agent-guard` y registra las entradas en `HKCU`. Para desinstalar ([`uninstall_explorer.ps1`](installers/windows/uninstall_explorer.ps1)):
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\installers\windows\uninstall_explorer.ps1
 ```
 
 ### Reglas de hardening y wrapper de shell
-- Copia `hardening/security-hardening.md` en `~/.gemini/config/rules/` o inclúyelo en el `GEMINI.md` / `AGENTS.md` de tus repositorios.
-- En `zsh`, añade al final de tu `~/.zshrc` (carga condicional segura):
+- Copia [`hardening/security-hardening.md`](hardening/security-hardening.md) en `~/.gemini/config/rules/` o inclúyelo en el `GEMINI.md` / `AGENTS.md` de tus repositorios.
+- En `zsh`, copia [`hardening/shell/npx_guard.zsh`](hardening/shell/npx_guard.zsh) a `~/.local/share/ai-agent-guard/npx_guard.zsh` y añade al final de tu `~/.zshrc` (carga condicional segura):
   ```zsh
   [[ -f "$HOME/.local/share/ai-agent-guard/npx_guard.zsh" ]] && source "$HOME/.local/share/ai-agent-guard/npx_guard.zsh"
   ```
@@ -105,7 +117,7 @@ VT_API_KEY="tu_api_key" ai-agent-guard audit-artifact ./descarga.zip --vt
 
 Si `ai-agent-guard` te ahorró tiempo o te ayudó a frenar un artefacto sospechoso antes de ejecutarlo, puedes invitar un café para sostener el mantenimiento del proyecto:
 
-[![Invítame un café en Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Invitar%20un%20caf%C3%A9-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/trentor2000)
+[![Invítame un café en Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Invitar%20un%20caf%C3%A9-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=white)](https://www.buymeacoffee.com/trentor2000)
 
 ---
 
