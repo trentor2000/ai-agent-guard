@@ -1,0 +1,2 @@
+Archivo sintético limpio de prueba para ai-agent-guard.
+No contiene caracteres invisibles, controles bidireccionales ni hooks.

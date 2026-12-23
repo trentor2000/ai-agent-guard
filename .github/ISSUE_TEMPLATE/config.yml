@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Política de soporte y consultoría profesional
+    url: https://github.com/trentor2000/ai-agent-guard/blob/main/SUPPORT.md
+    about: Lee esto antes de abrir un Issue (sin soporte 1-a-1 gratuito; consultoría y auditorías vía MarioAlvarado.com.mx).
+  - name: Apoya el proyecto en Buy Me a Coffee
+    url: https://www.buymeacoffee.com/trentor2000
+    about: Si esta herramienta te ahorró tiempo o te evitó un incidente, puedes invitar un café al autor.
+  - name: Consultoría, auditoría privada y formación a equipos
+    url: https://marioalvarado.com.mx
+    about: Servicios profesionales de implementación, hardening y capacitación empresarial con Mario Alvarado.

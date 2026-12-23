@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-agent-guard"
+version = "1.0.0"
+description = "Herramientas defensivas locales de solo lectura y auditoría estática para usuarios de agentes de IA en Linux y Windows."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Mario Alvarado", email = "cs@marioalvarado.com.mx" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["security", "ai-agents", "static-analysis", "ioc", "trojan-source", "defense"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://marioalvarado.com.mx"
+Repository = "https://github.com/trentor2000/ai-agent-guard"
+Issues = "https://github.com/trentor2000/ai-agent-guard/issues"
+Funding = "https://www.buymeacoffee.com/trentor2000"
+
+[project.scripts]
+ai-agent-guard = "ai_agent_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C90", "PLR", "S"]
+ignore = ["PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603", "S607"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 5
+max-statements = 50
+
+[tool.mypy]
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
